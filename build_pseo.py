@@ -734,6 +734,7 @@ def hub_page_html(hub: dict, all_hubs: list[dict], channels: list[dict]) -> str:
   <script type="application/ld+json">
 {json_ld(hub)}
   </script>
+  <script src="https://cdn.counter.dev/script.js" data-id="39e84afd-1492-4686-9b99-3cf4bb36ef64" data-utcoffset="9"></script>
 </head>
 <body class="hub-page">
   <a class="skip-link" href="#list">Skip to list</a>

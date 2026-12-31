@@ -466,22 +466,6 @@
         if (tag !== "INPUT" && tag !== "SELECT" && tag !== "TEXTAREA") { e.preventDefault(); search.focus(); }
       }
     });
-
-    $("#submitForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var form = e.target;
-      var note = $("#submitNote");
-      var name = form.elements.name.value.trim();
-      var url = form.elements.url.value.trim();
-      if (!name || !url) {
-        note.className = "form-note error";
-        note.textContent = "Please add at least a channel name and URL.";
-        return;
-      }
-      note.className = "form-note";
-      note.textContent = "Thanks! '" + name + "' queued for review in this preview (nothing was sent — checkout and the review inbox are not connected yet).";
-      form.reset();
-    });
   }
 
   /* ---------- boot ---------- */

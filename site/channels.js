@@ -593,7 +593,7 @@ window.LAUNCH_CHANNELS = [
     "id": "hashnode",
     "name": "Hashnode",
     "url": "https://hashnode.com/",
-    "submit_url": "https://hashnode.com/new",
+    "submit_url": "https://hashnode.com/login",
     "category": "community",
     "pricing": "free",
     "price_note": "Free to publish (account required).",
@@ -609,7 +609,8 @@ window.LAUNCH_CHANNELS = [
     "source_checked_at": "2026-12-31",
     "verified": true,
     "verification_method": "http_fetch",
-    "verification_note": "Homepage and /new fetched 2026-12-31 (HTTP 200)."
+    "verification_note": "Homepage fetched 2026-12-31 (HTTP 200). hashnode.com/new redirected to a personal profile page (@new), not the editor — the way in to write is /login.",
+    "notes": "2026-12-31 check: https://hashnode.com/new opens a personal profile (@new) instead of the editor; submit_url points to https://hashnode.com/login."
   },
   {
     "id": "medium",

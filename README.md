@@ -24,13 +24,15 @@ LaunchDossier is a static directory and launch checklist. Every channel in the d
 ├── build_pseo.py            # static generator for the 10 pSEO pages + sitemap/robots/llms.txt (stdlib only)
 ├── data/
 │   └── channels.json        # single source of truth: the 50-channel dataset
-└── site/                    # the published website (GitHub Pages serves the gh-pages branch built from this folder)
+└── site/                    # the built website; GitHub Pages serves the gh-pages branch (a copy of this folder at its root)
     ├── index.html           # main directory + checklist app
     ├── app.js · styles.css · channels.js · data/channels.json
     ├── free-startup-directories/index.html   # pSEO hub pages (10 — see below)
     ├── best-for/saas/index.html
     ├── sitemap.xml · robots.txt · llms.txt · .nojekyll
 ```
+
+The `main` branch holds the source (`build_pseo.py`, `data/channels.json`, `site/`). `gh-pages` holds the contents of `site/` at its root and is the branch GitHub Pages builds from.
 
 ### pSEO hub pages (10)
 
@@ -69,6 +71,19 @@ cd site && python3 -m http.server 8000
 ```
 
 The main page also works directly from `file://` because the channel data is embedded in `site/channels.js`.
+
+### Deploying to GitHub Pages
+
+After rebuilding and committing on `main`, copy `site/` to the `gh-pages` branch and push both branches:
+
+```bash
+git push origin main
+TMP=$(mktemp -d) && cp -a site/. "$TMP"/ && cd "$TMP" \
+  && git init -q -b gh-pages && git add -A && git commit -qm "Deploy site" \
+  && git push https://github.com/4673fjffkfhg68-cpu/launchdossier.git gh-pages
+```
+
+GitHub Pages is configured as: source branch `gh-pages`, folder `/ (root)`, HTTPS enforced.
 
 ## How the data is verified
 

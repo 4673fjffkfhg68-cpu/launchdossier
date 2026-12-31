@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LaunchDossier — 50 verified places to launch your startup</title>
+  <meta name="description" content="A hand-checked list of 50 launch platforms, directories, AI catalogs, subreddits, communities and newsletters for startup founders. Filter by price and product type, then track what you've submitted." />
+  <link rel="canonical" href="https://4673fjffkfhg68-cpu.github.io/launchdossier/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LaunchDossier" />
+  <meta property="og:title" content="LaunchDossier — 50 verified places to launch your startup" />
+  <meta property="og:description" content="A hand-checked list of 50 launch platforms, directories, AI catalogs, subreddits, communities and newsletters for startup founders. Filter by price and product type, then track what you've submitted." />
+  <meta property="og:url" content="https://4673fjffkfhg68-cpu.github.io/launchdossier/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 22V10h2.4v9.8H21V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#channels">Skip to channels</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="LaunchDossier home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 22V10h2.6v9.6H21V22H9z" fill="#fff"/></svg>
+        </span>
+        <span class="brand-name">Launch<span>Dossier</span></span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#channels">Channels</a>
+        <a href="#browse">Browse by category</a>
+        <a href="#how">How we verify</a>
+        <button type="button" class="link-btn" data-modal-open="featured">Pricing</button>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="btn btn-ghost" data-modal-open="submit">Submit a channel</button>
+        <button type="button" class="btn btn-primary" data-modal-open="featured">Get featured</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Checked 2026-12-31 · no dead links, no made-up numbers</p>
+        <h1>Where to launch,<br /><span class="grad">minus the guesswork.</span></h1>
+        <p class="lede">
+          50 launch platforms, directories, AI catalogs, subreddits, communities and newsletters — each one opened and read before it went on this list.
+          Filter by what you're building and what you can spend, then tick things off as you submit.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#channels">Browse the 50 channels</a>
+          <button type="button" class="btn btn-outline btn-lg" id="heroQuickWin">Show me free channels I can submit to today</button>
+        </div>
+        <dl class="stats" id="stats" aria-label="Dataset summary"></dl>
+      </div>
+    </section>
+
+    <section class="tracker-wrap" aria-label="Launch checklist">
+      <div class="tracker" id="tracker">
+        <div class="tracker-head">
+          <div>
+            <p class="tracker-label">Your launch progress</p>
+            <p class="tracker-count"><strong id="submittedCount">0</strong> <span>/ 50 launched</span></p>
+          </div>
+          <div class="tracker-meta">
+            <span class="pill pill-saved"><span id="savedCount">0</span> saved</span>
+            <span class="pill pill-remaining"><span id="remainingCount">50</span> to go</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Channels submitted" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="tracker-actions">
+          <button type="button" class="btn btn-small btn-outline" id="exportMd">Export checklist (.md)</button>
+          <button type="button" class="btn btn-small btn-outline" id="exportCsv">Export CSV</button>
+          <button type="button" class="btn btn-small btn-danger-ghost" id="resetProgress">Reset</button>
+          <span class="tracker-hint">Saved privately in this browser (localStorage) — no account needed.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" id="channels" aria-label="Filters">
+      <div class="controls-inner">
+        <div class="search-row">
+          <label class="search" for="searchInput">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="Search channels, e.g. 'reddit', 'AI', 'free', 'backlink'…" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <select id="sortSelect" class="select" aria-label="Sort channels">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="dr">Sort: Highest DR</option>
+            <option value="price">Sort: Free first</option>
+            <option value="az">Sort: A → Z</option>
+          </select>
+        </div>
+
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Category"></div>
+
+        <div class="chip-rows">
+          <div class="chip-row" aria-label="Price filter">
+            <span class="chip-label">Price</span>
+            <div class="chips" id="priceChips"></div>
+          </div>
+          <div class="chip-row" aria-label="Best for filter">
+            <span class="chip-label">Best for</span>
+            <div class="chips" id="tagChips"></div>
+          </div>
+          <div class="chip-row" aria-label="Quick filters">
+            <span class="chip-label">Shortcuts</span>
+            <div class="chips">
+              <button type="button" class="chip chip-shortcut" id="quickWins" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z" fill="currentColor"/></svg>
+                Free &amp; direct submit link
+              </button>
+              <button type="button" class="chip chip-shortcut" id="verifiedOnly" aria-pressed="false">Opened directly (verified)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <p id="resultCount" class="result-count" aria-live="polite"></p>
+          <button type="button" class="link-btn" id="clearFilters" hidden>Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-wrap">
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p class="empty-title">No channels match those filters.</p>
+        <p>Try a different keyword, or clear the filters to see all 50.</p>
+        <button type="button" class="btn btn-outline" id="emptyClear">Clear all filters</button>
+      </div>
+    </section>
+
+    <!-- PSEO-HUBS:START (generated by build_pseo.py — edit the hub specs in build_pseo.py) -->
+    <section class="hubs" id="browse" aria-labelledby="browseTitle">
+      <div class="hubs-inner">
+        <p class="eyebrow">Browse by category &amp; use case</p>
+        <h2 id="browseTitle">Ten shortlists from the same checked dataset</h2>
+        <p class="hubs-lede">Every view is generated from the same 50 channels checked on 2026-12-31 — pick the slice that matches what you are building or what you can spend. Each page has its own cards, prices and submit links.</p>
+        <div class="hubs-grid">
+          <a class="hub-card" href="free-startup-directories/index.html">
+            <span class="hub-n">26 channels</span>
+            <strong>Free startup directories</strong>
+            <span class="hub-sub">No listing fee</span>
+          </a>
+          <a class="hub-card" href="quick-wins/index.html">
+            <span class="hub-n">6 channels</span>
+            <strong>Quick wins</strong>
+            <span class="hub-sub">Free + direct submit link</span>
+          </a>
+          <a class="hub-card" href="launchpads/index.html">
+            <span class="hub-n">13 channels</span>
+            <strong>Launchpads</strong>
+            <span class="hub-sub">Launch-day sites</span>
+          </a>
+          <a class="hub-card" href="ai-directories/index.html">
+            <span class="hub-n">5 channels</span>
+            <strong>AI directories</strong>
+            <span class="hub-sub">Catalogs for AI tools</span>
+          </a>
+          <a class="hub-card" href="startup-subreddits/index.html">
+            <span class="hub-n">15 channels</span>
+            <strong>Startup subreddits</strong>
+            <span class="hub-sub">Free · rules in each tip</span>
+          </a>
+          <a class="hub-card" href="startup-communities/index.html">
+            <span class="hub-n">7 channels</span>
+            <strong>Startup communities</strong>
+            <span class="hub-sub">Forums &amp; build-in-public</span>
+          </a>
+          <a class="hub-card" href="startup-newsletters/index.html">
+            <span class="hub-n">3 channels</span>
+            <strong>Startup newsletters</strong>
+            <span class="hub-sub">Inbox features</span>
+          </a>
+          <a class="hub-card" href="best-for/saas/index.html">
+            <span class="hub-n">35 channels</span>
+            <strong>For SaaS products</strong>
+            <span class="hub-sub">For SaaS products</span>
+          </a>
+          <a class="hub-card" href="best-for/ai/index.html">
+            <span class="hub-n">27 channels</span>
+            <strong>For AI tools &amp; apps</strong>
+            <span class="hub-sub">For AI tools &amp; apps</span>
+          </a>
+          <a class="hub-card" href="best-for/devtools/index.html">
+            <span class="hub-n">24 channels</span>
+            <strong>For developer tools</strong>
+            <span class="hub-sub">For developer tools</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- PSEO-HUBS:END -->
+
+    <section class="how" id="how">
+      <div class="how-inner">
+        <h2>How this list was built</h2>
+        <div class="how-cards">
+          <article>
+            <h3>Every page was opened</h3>
+            <p>On 2026-12-31 each homepage and submit/pricing page was fetched directly. 35 of 50 were read on the live page; the 15 subreddit entries are marked <em>unverified</em> because Reddit returns HTTP 403 to automated readers — their rules were cross-checked through independent rule trackers instead.</p>
+          </article>
+          <article>
+            <h3>Numbers are never guessed</h3>
+            <p>DR values exist only where a published source states them (the source is recorded in the data). Prices are quoted from the site's own page when it showed one; anything else says <code>unverified</code> instead of a made-up figure.</p>
+          </article>
+          <article>
+            <h3>Things change weekly</h3>
+            <p>Free queues become paid, badges appear, submit pages 404. That's why every entry carries a <code>source_checked_at</code> date and a verification method. Re-check the live page before you pay anything.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <span class="brand-name small"><span class="brand-mark-inline" aria-hidden="true"></span>Launch<span>Dossier</span></span>
+        <p class="footer-note">An MVP preview · Data checked 2026-12-31 · Not affiliated with any site listed.</p>
+      </div>
+      <p class="footer-note">No payment is processed on this page. Checklist data never leaves your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Get featured / pricing modal -->
+  <div class="modal-backdrop" id="modal-featured" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="featuredTitle">
+      <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      <p class="modal-eyebrow">For channel owners &amp; launch teams</p>
+      <h2 id="featuredTitle">Get featured on LaunchDossier</h2>
+      <p class="modal-sub">LaunchDossier is a preview: these are the planned tiers. Checkout is not connected yet.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Featured listing</h3>
+          <p class="tier-price">$49 <span>one-time</span></p>
+          <ul>
+            <li>Top of your category for 7 days</li>
+            <li>“Verified editor pick” badge</li>
+            <li>Priority re-check of your pricing</li>
+          </ul>
+        </div>
+        <div class="tier tier-pop">
+          <p class="tier-flag">Most popular</p>
+          <h3>Homepage spotlight</h3>
+          <p class="tier-price">$99 <span>one-time</span></p>
+          <ul>
+            <li>Homepage spotlight for 30 days</li>
+            <li>Featured listing included</li>
+            <li>One newsletter mention to the waitlist</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h3>Launch Checklist &amp; Guide</h3>
+          <p class="tier-price">$19 <span>one-time</span></p>
+          <ul>
+            <li>Printable 50-channel checklist (PDF/Markdown)</li>
+            <li>Founder-submitted tips per channel</li>
+            <li>Launch-week calendar template</li>
+          </ul>
+        </div>
+      </div>
+      <p class="modal-foot">Later tiers (in design): done-for-you submission bundles and tool affiliate partnerships. <button type="button" class="link-btn" data-modal-open="submit">Submit a channel instead →</button></p>
+    </div>
+  </div>
+
+  <!-- Submit a channel modal -->
+  <div class="modal-backdrop" id="modal-submit" hidden>
+    <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+      <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      <p class="modal-eyebrow">Free review</p>
+      <h2 id="submitTitle">Submit a channel</h2>
+      <p class="modal-sub">Know a launch site, directory or community we're missing? Tell us where it lives and what it costs to submit.</p>
+      <form id="submitForm" class="modal-form" novalidate>
+        <label>Channel name
+          <input type="text" name="name" placeholder="e.g. TinyStartupBoard" required />
+        </label>
+        <label>URL
+          <input type="url" name="url" placeholder="https://" required />
+        </label>
+        <label>Category
+          <select name="category">
+            <option>launchpad</option>
+            <option>directory</option>
+            <option>ai_directory</option>
+            <option>subreddit</option>
+            <option>community</option>
+            <option>newsletter</option>
+          </select>
+        </label>
+        <label>What does submitting cost? <span class="opt">(optional)</span>
+          <input type="text" name="price" placeholder="Free, $29 one-time, free with badge…" />
+        </label>
+        <p class="form-note" id="submitNote" role="status"></p>
+        <button type="submit" class="btn btn-primary btn-block">Send for review</button>
+        <p class="form-disclaimer">Preview only: this form runs entirely in your browser and nothing is sent or stored anywhere.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="channels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

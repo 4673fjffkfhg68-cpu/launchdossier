@@ -1,0 +1,9 @@
+# Local-only planning notes, verification scripts, screenshots and reports
+evidence/
+MVP_PLAN.md
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.log

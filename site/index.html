@@ -58,6 +58,11 @@
           <a class="btn btn-primary btn-lg" href="#channels">Browse the 50 channels</a>
           <button type="button" class="btn btn-outline btn-lg" id="heroQuickWin">Show me free channels I can submit to today</button>
         </div>
+        <div class="dfy-banner" role="note" aria-label="Done-for-you submission offer">
+          <span class="dfy-badge">New</span>
+          <p class="dfy-text">Launching a product? Skip 5 hours of forms — <strong>20 free directories submitted for you ($29, early access)</strong></p>
+          <button type="button" class="btn btn-primary dfy-cta" data-modal-open="featured">Join early access →</button>
+        </div>
         <dl class="stats" id="stats" aria-label="Dataset summary"></dl>
       </div>
     </section>
@@ -238,10 +243,26 @@
   <div class="modal-backdrop" id="modal-featured" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="featuredTitle">
       <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
-      <p class="modal-eyebrow">For channel owners &amp; launch teams</p>
+      <p class="modal-eyebrow">For channel owners, launch teams &amp; founders</p>
       <h2 id="featuredTitle">Get featured on LaunchDossier</h2>
-      <p class="modal-sub">These are the planned tiers. Checkout isn't open yet — leave your email and we'll tell you when slots open.</p>
+      <p class="modal-sub">These are the planned tiers. Checkout isn't open yet — join the early-access list and we'll email you when slots open.</p>
       <div class="tiers">
+        <div class="tier tier-dfy">
+          <p class="tier-flag">New · Fastest way to launch</p>
+          <div class="tier-dfy-body">
+            <div class="tier-dfy-price">
+              <h3>DFY Submission</h3>
+              <p class="tier-price">$29 <span>one-time</span></p>
+            </div>
+            <ul class="tier-dfy-list">
+              <li>20 curated free directories</li>
+              <li>Screenshot proof for every submission</li>
+              <li>Save ~5 hours of repetitive forms</li>
+              <li>Early-access batch (limited slots)</li>
+            </ul>
+          </div>
+          <p class="tier-note">Manually submitted to 20 curated free launch directories, with a screenshot proof log for every submission.</p>
+        </div>
         <div class="tier">
           <h3>Featured listing</h3>
           <p class="tier-price">$49 <span>one-time</span></p>
@@ -275,7 +296,7 @@
         <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSceYBypIPgSpzPuyKgk_aCDYArTtaPUMDSUQqKvZoe3_uXw8Q/viewform" target="_blank" rel="noopener noreferrer">Join the early-access list →</a>
         <p class="modal-cta-note">A short Google Form opens in a new tab. Organic rankings never change for money — Featured slots are labeled ads.</p>
       </div>
-      <p class="modal-foot">Later tiers (in design): done-for-you submission bundles and tool affiliate partnerships. <button type="button" class="link-btn" data-modal-open="submit">Submit a channel instead →</button></p>
+      <p class="modal-foot">Also in design: tool affiliate partnerships. <button type="button" class="link-btn" data-modal-open="submit">Submit a channel instead →</button></p>
     </div>
   </div>
 

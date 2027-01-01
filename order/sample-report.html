@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Sample report — ExploitFirst KEV Patch Report · LaunchDossier</title>
+<meta name="description" content="A real ExploitFirst scan of the public GitHub repo JizhiziLi/GFM: 80 CVEs found, 1 on the CISA KEV list, and the one upgrade that removes it." />
+<style>
+  :root{
+    --bg:#f7f7fb; --card:#fff; --ink:#17171f; --muted:#5d5d6e; --line:#e4e4ee;
+    --accent:#4f46e5; --accent-ink:#fff; --soft:#eef0ff;
+    --red:#b91c1c; --red-bg:#fef2f2; --red-line:#fecaca;
+    --green:#047857; --green-bg:#ecfdf5; --green-line:#a7f3d0;
+    --amber:#92400e; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --radius:14px; --max:960px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* header */
+  header{padding:16px 0;border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink);font-size:18px}
+  .brand span{color:var(--accent)}
+  .topnav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .topnav a{font-size:14px;text-decoration:none;color:var(--muted)}
+  .topnav a:hover{color:var(--accent)}
+  .topnav a.cta{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:8px 13px;border-radius:9px;font-size:14px}
+  .topnav a.cta:hover{color:var(--accent-ink);filter:brightness(1.06)}
+
+  /* hero */
+  .hero{padding:38px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .chip{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .chip.gray{background:#f0f0f5;color:var(--muted)}
+  .chip.red{background:var(--red-bg);color:var(--red)}
+  h1{font-size:clamp(28px,4.5vw,42px);line-height:1.14;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{color:var(--muted);font-size:18px;max-width:760px;margin:0 0 20px}
+
+  /* meta strip */
+  .meta{display:grid;grid-template-columns:1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 22px}
+  @media(min-width:720px){.meta{grid-template-columns:repeat(4,1fr)}}
+  .meta div{padding:14px 16px;border-top:1px solid var(--line)}
+  .meta div:first-child{border-top:0}
+  @media(min-width:720px){.meta div{border-top:0;border-left:1px solid var(--line)}.meta div:first-child{border-left:0}}
+  .meta dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 3px}
+  .meta dd{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+  .meta dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+  .stat .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;display:block}
+  .stat .lbl{font-size:13.5px;color:var(--muted);margin-top:4px;display:block;line-height:1.45}
+  .stat.alert{border-color:var(--red-line);background:linear-gradient(180deg,#fff 0%,var(--red-bg) 100%)}
+  .stat.alert .big{color:var(--red)}
+  .stat.good{border-color:var(--green-line);background:linear-gradient(180deg,#fff 0%,var(--green-bg) 100%)}
+  .stat.good .big{color:var(--green)}
+
+  /* sections */
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:0 0 20px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+  .sec-no{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+  section.block h2{font-size:22px;letter-spacing:-.01em;margin:0}
+  section.block h3{font-size:16px;margin:22px 0 8px}
+  section.block p{margin:10px 0}
+  .small{font-size:13.5px;color:var(--muted)}
+
+  /* summary verdict */
+  .verdict{border-left:4px solid var(--green);background:var(--green-bg);border-radius:0 10px 10px 0;padding:14px 16px;margin:12px 0 14px}
+  .verdict strong{font-size:18px}
+  .verdict p{margin:4px 0 0;font-size:14.5px}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin:10px 0 6px}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid #d5d5e3;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tr.total td{font-weight:700;border-top:2px solid #d5d5e3;background:#fafafe}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .pill.red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+  .pill.gray{background:#f0f0f5;color:var(--muted);border:1px solid var(--line)}
+  .pill.green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+
+  /* kev finding card */
+  .finding{border:1px solid var(--red-line);border-radius:12px;overflow:hidden;margin:14px 0 4px}
+  .finding-head{background:var(--red-bg);padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .finding-head .cve{font-weight:800;font-size:17px;font-family:var(--mono)}
+  .finding-head .pkg{font-size:13.5px;color:var(--muted)}
+  .finding-body{padding:6px 16px 12px}
+  .finding-body dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+  @media(min-width:700px){.finding-body dl{grid-template-columns:190px 1fr}}
+  .finding-body dt{font-size:12.5px;color:var(--muted);font-weight:600;padding:9px 0 2px;border-top:1px solid var(--line)}
+  .finding-body dd{margin:0;padding:2px 0 9px;font-size:14px;border-top:1px solid var(--line);word-break:break-word}
+  @media(min-width:700px){
+    .finding-body dt{border-top:1px solid var(--line);padding:10px 12px 10px 0}
+    .finding-body dd{padding:10px 0;border-top:1px solid var(--line)}
+  }
+  .finding-body dt:first-of-type,.finding-body dd:first-of-type{border-top:0}
+  code{font-family:var(--mono);font-size:.92em;background:#f1f1f7;padding:1px 5px;border-radius:5px}
+  .finding-body dd code{white-space:nowrap}
+
+  /* code blocks */
+  .code{background:#17171f;color:#ececf4;border-radius:11px;padding:14px 16px;font-family:var(--mono);font-size:13.5px;line-height:1.65;overflow-x:auto;position:relative;margin:10px 0 4px}
+  .code .del{color:#fca5a5}
+  .code .add{color:#86efac}
+  .code .cmt{color:#9a9ab0}
+  .codewrap{position:relative}
+  .codewrap .copy{position:absolute;top:8px;right:8px;background:#2b2b3a;color:#dcdcf0;border:1px solid #3d3d52;border-radius:7px;font-size:11.5px;font-weight:700;padding:4px 9px;cursor:pointer;font-family:inherit}
+  .codewrap .copy:hover{background:#3a3a4e}
+  .codewrap .copy:active{transform:translateY(1px)}
+  .codewrap.solo .code{padding-right:70px}
+
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+  ol.steps li{counter-increment:s;padding-left:40px;position:relative;margin:0 0 14px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center}
+  ol.steps li strong{display:block}
+  ol.steps li .small{display:block}
+
+  /* lists */
+  ul.clean{margin:8px 0;padding-left:20px}
+  ul.clean li{margin:5px 0}
+
+  /* callouts */
+  .note-box{background:var(--amber-bg);border:1px solid var(--amber-line);color:#6b3f06;border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0 0}
+  .note-box strong{color:var(--amber)}
+  .disc{background:#f4f4f8;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px;color:#3b3b4a}
+  .disc strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,#eef0ff 0%,#ffffff 70%);border:1px solid #d9dcff;border-radius:var(--radius);padding:26px;margin:0 0 20px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:760px){.cta{grid-template-columns:1.4fr 1fr;align-items:center}}
+  .cta h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+  .cta p{margin:6px 0;color:var(--muted)}
+  .cta .price{font-size:30px;font-weight:800;color:var(--ink);margin:2px 0 8px}
+  .cta .price small{font-size:13.5px;font-weight:500;color:var(--muted)}
+  .cta ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+  .cta li{margin:3px 0}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:13px 20px;border-radius:10px;text-align:center;font-size:16px;width:100%}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent);margin-top:10px;font-size:15px;padding:11px 18px}
+
+  footer{padding:8px 0 50px;color:var(--muted);font-size:13.5px}
+  footer p{margin:6px 0}
+  .skip{position:absolute;left:-9999px}
+
+  @media print{
+    body{background:#fff}
+    header .topnav,.copy,.cta,.skip{display:none !important}
+    section.block,.stat,.meta,.finding{break-inside:avoid;box-shadow:none}
+    a{color:var(--ink);text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Launch<span>Dossier</span></a>
+    <nav class="topnav" aria-label="Report navigation">
+      <a href="../order/">← Order page</a>
+      <a href="#method">Method &amp; sources</a>
+      <a class="cta" href="../order/#audit">Get this for your repo — $29</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div class="chips">
+      <span class="chip">Sample report</span>
+      <span class="chip gray">ExploitFirst · KEV Patch Report</span>
+      <span class="chip red">1 actively exploited</span>
+    </div>
+    <h1>JizhiziLi/GFM: 80 known CVEs, 1 being exploited right now.</h1>
+    <p class="lede">This is a real ExploitFirst scan of a public GitHub repository — not demo data. It is the same report a $29 KEV Patch Report delivers: which findings are on CISA's Known Exploited Vulnerabilities list, which are noise you can schedule, and the single upgrade that removes the threat.</p>
+  </section>
+
+  <dl class="meta" aria-label="Scan details">
+    <div>
+      <dt>Target</dt>
+      <dd>github.com/JizhiziLi/GFM<small>branch master · 944 stars · IJCV 2022 image-matting code</small></dd>
+    </div>
+    <div>
+      <dt>Manifest</dt>
+      <dd>requirements.txt<small>6 pinned Python packages (PyPI)</small></dd>
+    </div>
+    <div>
+      <dt>Scan date</dt>
+      <dd class="num">2026-12-31<small>OSV.dev + CISA KEV catalog v2026.12.30</small></dd>
+    </div>
+    <div>
+      <dt>Result</dt>
+      <dd>80 CVEs → 1 KEV<small>1 upgrade clears every KEV finding</small></dd>
+    </div>
+  </dl>
+
+  <div class="stats" role="group" aria-label="Key numbers">
+    <div class="stat">
+      <span class="big num">80</span>
+      <span class="lbl">unique CVEs found across 6 pinned packages (merged from 136 OSV.dev records)</span>
+    </div>
+    <div class="stat alert">
+      <span class="big num">1</span>
+      <span class="lbl">confirmed exploited in the wild — listed in the CISA KEV catalog</span>
+    </div>
+    <div class="stat">
+      <span class="big num">98.8%</span>
+      <span class="lbl">noise cut — 79 of the 80 findings are not on the KEV list</span>
+    </div>
+    <div class="stat good">
+      <span class="big num">1</span>
+      <span class="lbl">upgrade needed to clear the KEV finding (and 26 more along the way)</span>
+    </div>
+  </div>
+
+  <section class="block" id="summary">
+    <div class="sec-head"><span class="sec-no">01</span><h2>Executive summary</h2></div>
+    <div class="verdict">
+      <strong>Fix one line: <code>Pillow==8.0.0</code> → <code>Pillow==10.0.1</code></strong>
+      <p>That single change removes the only actively-exploited finding in this repository — and 26 of the other 79 findings with it.</p>
+    </div>
+    <p><code>Pillow==8.0.0</code> is pinned at <strong>requirements.txt, line 3</strong> of JizhiziLi/GFM. It is exposed to <strong>CVE-2023-4863</strong> (<em>libwebp: OOB write in BuildHuffmanTable</em>, CWE-787), a heap buffer overflow in the bundled libwebp decoder that CISA added to its Known Exploited Vulnerabilities catalog on <strong>2023-09-13</strong> — vulnerabilities confirmed to be exploited in the wild.</p>
+    <p>OSV.dev lists <strong>10.0.1</strong> as the first fixed version for the pinned release. Upgrading to it clears the KEV finding plus 26 other findings on the same package. The remaining <strong>53 findings</strong> are not on the KEV list for these pinned versions and can be handled as routine maintenance (see the optional cleanup table in §04).</p>
+    <p class="small">No account, key or code execution was needed: ExploitFirst read the public <code>requirements.txt</code>, queried OSV.dev for the exact pinned versions, and joined the results against the CISA KEV catalog. Every number below is reproducible from those two public sources.</p>
+  </section>
+
+  <section class="block" id="priority">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Priority — what to fix now vs. what can wait</h2></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Priority</th><th scope="col" class="r">Findings</th><th scope="col">What it means</th><th scope="col">What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill red">● Act now · CISA KEV</span></td>
+            <td class="r"><strong>1</strong></td>
+            <td>Confirmed exploited in the wild. U.S. federal agencies are bound by the KEV due date for this entry.</td>
+            <td>Upgrade <code>Pillow</code> 8.0.0 → <strong>10.0.1</strong> — clears this finding and 26 others.</td>
+          </tr>
+          <tr>
+            <td><span class="pill gray">Track only · not on KEV</span></td>
+            <td class="r"><strong>79</strong></td>
+            <td>No CISA KEV record for the pinned version. Includes 8 CVSS-CRITICAL items — severity describes worst-case impact, not whether anyone is exploiting it today.</td>
+            <td>Schedule as normal maintenance. One upgrade also clears 26 of these (see §03).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The one finding that matters — detail</h3>
+    <div class="finding">
+      <div class="finding-head">
+        <span class="cve">CVE-2023-4863</span>
+        <span class="pkg">Pillow 8.0.0 · PyPI · requirements.txt line 3</span>
+        <span class="pill red">ON CISA KEV</span>
+      </div>
+      <div class="finding-body">
+        <dl>
+          <dt>Advisory</dt>
+          <dd>libwebp: OOB write in BuildHuffmanTable — heap buffer overflow in libwebp allows a remote attacker to perform an out-of-bounds memory write via a crafted HTML page.</dd>
+          <dt>Severity / CVSS</dt>
+          <dd><strong>HIGH</strong> · <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H</code></dd>
+          <dt>Weakness</dt>
+          <dd>CWE-787 — Out-of-bounds Write</dd>
+          <dt>KEV date added</dt>
+          <dd class="num">2023-09-13 · patch due <strong>2023-10-04</strong> (overdue — already being exploited)</dd>
+          <dt>KEV vendor / product</dt>
+          <dd>Google — Chromium WebP</dd>
+          <dt>Known ransomware use</dt>
+          <dd>Unknown (not listed as a known ransomware campaign)</dd>
+          <dt>KEV required action</dt>
+          <dd>Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.</dd>
+          <dt>Minimum safe version</dt>
+          <dd><strong>Pillow 10.0.1</strong> — edit <code>requirements.txt</code> line 3 to <code>Pillow==10.0.1</code></dd>
+          <dt>OSV records merged</dt>
+          <dd><code>GHSA-j7hp-h8jx-5ppr</code>, <code>PYSEC-2026-1794</code> (also aliased CVE-2023-5129)</dd>
+          <dt>Sources</dt>
+          <dd><a href="https://osv.dev/vulnerability/GHSA-j7hp-h8jx-5ppr" rel="noopener noreferrer">osv.dev — GHSA-j7hp-h8jx-5ppr</a> · <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4863" rel="noopener noreferrer">NVD — CVE-2023-4863</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="fix">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Fix-once — the one change that clears the KEV finding</h2></div>
+    <p>ExploitFirst computes the smallest set of upgrades that removes <em>every</em> actively-exploited finding. For this repository that is a single package upgrade, and it clears 26 additional findings along the way.</p>
+
+    <h3>1 · Edit <code>requirements.txt</code>, line 3</h3>
+    <div class="code" aria-label="One-line requirements.txt change"><span class="cmt"># requirements.txt · line 3</span>
+<span class="del">- Pillow==8.0.0</span>
+<span class="add">+ Pillow==10.0.1</span></div>
+
+    <h3>2 · Reinstall the pinned dependency</h3>
+    <div class="codewrap solo">
+      <div class="code" id="fixCmd">pip install "Pillow==10.0.1"</div>
+      <button class="copy" type="button" data-copy="pip install &quot;Pillow==10.0.1&quot;" aria-label="Copy install command">Copy</button>
+    </div>
+    <p class="small">Or, after editing the file: <code>pip install -r requirements.txt</code></p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Upgrade</th><th scope="col" class="r">KEV cleared</th><th scope="col" class="r">Other findings cleared</th><th scope="col" class="r">Total</th><th scope="col" class="r">KEV left</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pillow 8.0.0 → 10.0.1</strong><br /><span class="small">requirements.txt, line 3</span></td>
+            <td class="r">1</td>
+            <td class="r">26</td>
+            <td class="r"><strong>27 of 80</strong></td>
+            <td class="r"><span class="pill green">0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The 26 other findings cleared by the same upgrade include 3 rated CVSS-CRITICAL (CVE-2021-25289, CVE-2021-34552, CVE-2022-22817) and 16 HIGH.</p>
+
+    <h3>3 · Verify the fix</h3>
+    <ol class="steps">
+      <li><strong>Confirm the installed version</strong>
+        <div class="codewrap solo">
+          <div class="code">python -c "import PIL; print(PIL.__version__)"</div>
+          <button class="copy" type="button" data-copy="python -c &quot;import PIL; print(PIL.__version__)&quot;" aria-label="Copy version check command">Copy</button>
+        </div>
+        <span class="small">Expected output: <code>10.0.1</code></span>
+      </li>
+      <li><strong>Re-scan the same repository</strong>
+        <span class="small">The "Actively exploited (CISA KEV)" count should read 0. Numbers can move over time as OSV.dev and the daily CISA KEV catalog publish new entries.</span>
+      </li>
+      <li><strong>Read the upstream advisory</strong>
+        <span class="small">Check <a href="https://osv.dev/vulnerability/GHSA-j7hp-h8jx-5ppr" rel="noopener noreferrer">GHSA-j7hp-h8jx-5ppr</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4863" rel="noopener noreferrer">NVD CVE-2023-4863</a> and Pillow's release notes for anything your code relies on.</span>
+      </li>
+      <li><strong>Run the test suite, commit, redeploy</strong>
+        <span class="small">Always confirm a fix against your own tests before shipping.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="breakdown">
+    <div class="sec-head"><span class="sec-no">04</span><h2>Breakdown by package</h2></div>
+    <p>All 6 pinned packages from <code>requirements.txt</code>, with what the Fix-once upgrade clears and what stays on the track-only list.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Package (PyPI)</th><th scope="col">Pinned</th><th scope="col" class="r">Findings</th><th scope="col" class="r">On CISA KEV</th><th scope="col" class="r">Cleared by Fix-once</th><th scope="col" class="r">Still tracked</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pillow</strong></td><td><code>8.0.0</code></td><td class="r">73</td><td class="r">1</td><td class="r">27</td><td class="r">46</td></tr>
+          <tr><td>opencv-python</td><td><code>4.4.0.46</code></td><td class="r">2</td><td class="r">0</td><td class="r">0</td><td class="r">2</td></tr>
+          <tr><td>numpy</td><td><code>1.19.2</code></td><td class="r">2</td><td class="r">0</td><td class="r">0</td><td class="r">2</td></tr>
+          <tr><td>scipy</td><td><code>1.5.3</code></td><td class="r">2</td><td class="r">0</td><td class="r">0</td><td class="r">2</td></tr>
+          <tr><td>tqdm</td><td><code>4.51.0</code></td><td class="r">1</td><td class="r">0</td><td class="r">0</td><td class="r">1</td></tr>
+          <tr><td>scikit-image</td><td><code>0.17.2</code></td><td class="r">0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr>
+          <tr class="total"><td>Total</td><td>6 pins</td><td class="r">80</td><td class="r">1</td><td class="r">27</td><td class="r">53</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Optional cleanup — published fixes for the track-only findings</h3>
+    <p class="small">None of these is on the KEV list for the pinned version, so none is urgent. If you are raising versions anyway, these are the newest fixed versions OSV.dev lists for each package.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Package</th><th scope="col">Pinned</th><th scope="col">Latest fixed version in OSV</th><th scope="col" class="r">Findings cleared at that version</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>opencv-python</td><td><code>4.4.0.46</code></td><td><code>4.8.1.78</code></td><td class="r">2 of 2</td></tr>
+          <tr><td>numpy</td><td><code>1.19.2</code></td><td><code>1.22</code></td><td class="r">2 of 2</td></tr>
+          <tr><td>scipy</td><td><code>1.5.3</code></td><td><code>1.10.0</code></td><td class="r">2 of 2</td></tr>
+          <tr><td>tqdm</td><td><code>4.51.0</code></td><td><code>4.66.3</code></td><td class="r">1 of 1</td></tr>
+          <tr><td>Pillow</td><td><code>8.0.0</code></td><td><code>13.0.0</code></td><td class="r">70 of 73 <span class="small">(1 has no published fix yet · 2 cite commit-only fixes)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Major-version jumps (Pillow 8 → 13, numpy 1.19 → 1.22) can change behaviour — treat the optional table as a maintenance backlog, not an instruction. Start with the one Fix-once line that removes the KEV finding.</p>
+  </section>
+
+  <section class="block" id="method">
+    <div class="sec-head"><span class="sec-no">05</span><h2>Method, sources &amp; scan details</h2></div>
+    <ul class="clean">
+      <li><strong>Input:</strong> public manifest <code>requirements.txt</code> (6 pinned packages) read from <a href="https://github.com/JizhiziLi/GFM" rel="noopener noreferrer">github.com/JizhiziLi/GFM</a>, branch <code>master</code>. No private repositories, no credentials, no code execution.</li>
+      <li><strong>OSV.dev</strong> — exact-version advisory lookup for each pinned package. 136 OSV records were returned and merged by CVE alias into <strong>80 unique findings</strong> (a GHSA and a PYSEC record for the same CVE count once).</li>
+      <li><strong>CISA KEV catalog</strong> — version <strong>2026.12.30</strong> (released 2026-12-30): 1,882 known-exploited vulnerabilities, 366 linked to known ransomware campaigns, 398 added in 2026. A finding is "Act now" only when one of its CVE aliases appears in this catalog.</li>
+      <li><strong>Minimum safe version</strong> — taken from the <code>fixed</code> events in the OSV records for the exact installed version; the Fix-once upgrade picks the smallest upgrade that covers every KEV finding.</li>
+      <li><strong>Scan run:</strong> 2026-12-31 (UTC 13:45). Outbound calls: 143 across GitHub, OSV.dev and CISA (11 live, 132 cache), all HTTP 200. No LLM in the decision path — the join is deterministic and reproducible.</li>
+    </ul>
+    <div class="disc">
+      <strong>Disclaimer — automated dependency &amp; KEV triage report, not a penetration test.</strong>
+      ExploitFirst matches the pinned dependency versions in your manifest against public OSV.dev advisory data and the CISA KEV catalog. It does not test, exploit or verify whether a vulnerability is reachable or exploitable in your code, and it does not cover operating-system packages, container images, or dependencies that are not pinned in the manifest. Severity and fixed versions are quoted from the upstream advisories. Always confirm every fix against the upstream advisory and your own test suite before shipping. Data reflects the scan date and changes as new advisories and KEV entries are published.
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Order the report">
+    <div>
+      <h2>Want this for your repository?</h2>
+      <p>ExploitFirst · KEV Patch Report — one real scan, triaged down to what is actually being exploited, with the upgrade that removes it.</p>
+      <p class="price">$29 <small>one-time · early-access price (regular $49)</small></p>
+      <ul>
+        <li>1 public GitHub repo (up to 5 manifests) or up to 3 manifest files</li>
+        <li>Actively-exploited (CISA KEV) list, minimum safe version and Fix-once plan</li>
+        <li>PDF + Markdown + raw JSON, sourced from OSV.dev and CISA KEV</li>
+        <li>Delivered within 48 hours · not a penetration test</li>
+      </ul>
+    </div>
+    <div>
+      <a class="btn" href="../order/#audit">Order the KEV Patch Report →</a>
+      <a class="btn ghost" href="../order/">← Back to the order page</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sample report generated from the public ExploitFirst scan of <a href="https://github.com/JizhiziLi/GFM" rel="noopener noreferrer">JizhiziLi/GFM</a> on 2026-12-31. Public data only: OSV.dev advisory records and the CISA Known Exploited Vulnerabilities catalog. No personal information is included.</p>
+    <p>LaunchDossier is not affiliated with the JizhiziLi/GFM project, Google or CISA; all product names and trademarks belong to their owners.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy") || "";
+        var done = function (ok) {
+          var old = btn.textContent;
+          btn.textContent = ok ? "Copied" : "Select & copy";
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

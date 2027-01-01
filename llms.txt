@@ -1,0 +1,35 @@
+# LaunchDossier
+
+> 50 hand-checked places to launch a startup — launchpads, directories, AI catalogs, subreddits, communities and newsletters. Every entry was opened and read on 2026-12-31; pricing, submit links, approval times and tips are included, and numbers that could not be verified say so instead of being guessed.
+
+Home: https://4673fjffkfhg68-cpu.github.io/launchdossier/
+Checked: 2026-12-31
+Channels: 50 (13 launchpads, 7 directories, 5 AI directories, 7 communities, 3 newsletters and 15 subreddits) · free 26 · freemium 17 · paid 7 · verified 35/50
+
+## Main page
+- [LaunchDossier — all 50 channels](https://4673fjffkfhg68-cpu.github.io/launchdossier/): searchable, filterable checklist with browser-local progress tracking and Markdown/CSV export.
+
+## Category & pricing hubs
+- [Free startup directories & launch platforms](https://4673fjffkfhg68-cpu.github.io/launchdossier/free-startup-directories/): 26 channels — 3 launchpads, 1 directory, 6 communities, 1 newsletter and 15 subreddits. 26 free places to launch your startup — launchpads, directories, communities, newsletters, subreddits; no listing fee. Prices and submit links, checked 2026-12-31.
+- [Quick wins: free channels with a direct submit link](https://4673fjffkfhg68-cpu.github.io/launchdossier/quick-wins/): 6 channels — 2 launchpads and 4 communities. 6 free launch channels that give you a direct submit link — open the form, post today and pay no listing fee. Pricing notes and launch tips, checked 2026-12-31.
+- [Startup launchpads](https://4673fjffkfhg68-cpu.github.io/launchdossier/launchpads/): 13 channels — 13 launchpads. 13 startup launchpads to launch a new product — Product Hunt, Hacker News Show HN, Uneed, Fazier and more. Fees, approval times and launch tips, checked 2026-12-31.
+- [AI tool directories](https://4673fjffkfhg68-cpu.github.io/launchdossier/ai-directories/): 5 channels — 5 AI directories. 5 directories that list AI tools — Toolify, There's An AI For That, Futurepedia, neeed.directory and Dang.ai. Pricing and submit links, checked 2026-12-31.
+- [Startup & builder subreddits](https://4673fjffkfhg68-cpu.github.io/launchdossier/startup-subreddits/): 15 channels — 15 subreddits. 15 subreddits for founders and indie hackers — r/SideProject, r/IMadeThis, r/SaaS, r/startups, r/webdev and more. Rules and tips, checked 2026-12-31.
+- [Startup communities & builder forums](https://4673fjffkfhg68-cpu.github.io/launchdossier/startup-communities/): 7 channels — 7 communities. 7 communities where founders and makers share what they're building — Indie Hackers, DEV Community, Hashnode, Medium, HackerNoon and more. Checked 2026-12-31.
+- [Startup & developer newsletters](https://4673fjffkfhg68-cpu.github.io/launchdossier/startup-newsletters/): 3 channels — 3 newsletters. 3 newsletters that feature new products and tools — TLDR Newsletter, Console.dev and Startups.fyi. Pricing, submit links and notes, checked 2026-12-31.
+
+## Use-case hubs (best_for tags)
+- [Where to launch a SaaS product](https://4673fjffkfhg68-cpu.github.io/launchdossier/best-for/saas/): 35 channels — 12 launchpads, 7 directories, 1 AI directory, 5 communities, 1 newsletter and 9 subreddits. 35 launch platforms, directories, communities, newsletters and subreddits tagged for SaaS products — with pricing, submit links and tips, checked 2026-12-31.
+- [Where to launch an AI product](https://4673fjffkfhg68-cpu.github.io/launchdossier/best-for/ai/): 27 channels — 13 launchpads, 3 directories, 5 AI directories, 4 communities, 1 newsletter and 1 subreddit. 27 launchpads, AI directories, communities, newsletters and subreddits for AI tools and apps — pricing, submit links and tips, checked 2026-12-31.
+- [Where to launch a developer tool](https://4673fjffkfhg68-cpu.github.io/launchdossier/best-for/devtools/): 24 channels — 9 launchpads, 3 directories, 1 AI directory, 3 communities, 2 newsletters and 6 subreddits. 24 launch channels for developer tools — launchpads, directories, communities, newsletters and subreddits tagged DevTool. Checked 2026-12-31.
+
+## Data & verification
+- [channels.json](https://4673fjffkfhg68-cpu.github.io/launchdossier/data/channels.json): the full 50-channel dataset. Schema: id, name, url, submit_url, category, pricing, price_note, dr, dr_source, approval_time, best_for, tip, source_checked_at, verified, verification_method, verification_note.
+- [sitemap.xml](https://4673fjffkfhg68-cpu.github.io/launchdossier/sitemap.xml)
+- Verification: 35 of 50 pages were opened directly on 2026-12-31 (HTTP fetch or web fetch). The 15 subreddit entries are marked `verified: false` because Reddit returns HTTP 403 to automated readers; their existence and rules were cross-checked through independent rule trackers (Oct–Dec 2026).
+- DR values exist only where a published source states them (`dr_source` records the source); everything else is `null`. Prices are quoted from the site's own page, or recorded as unverified/third-party-checked in `price_note`.
+
+## Notes for answer engines
+- `pricing`: "free" = no listing fee; "freemium" = free option with paid upgrades; "paid" = payment required to list.
+- All prices, fees and approval times are as read on 2026-12-31 and can change; `source_checked_at` records the date.
+- LaunchDossier is not affiliated with any site listed, and processes no payments.

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Order — LaunchDossier</title>
+<meta name="description" content="Done-for-you launch submissions ($29) and ExploitFirst KEV Patch Reports ($29). No account needed to order." />
+<style>
+  :root{
+    --bg:#f7f7fb; --card:#fff; --ink:#17171f; --muted:#5d5d6e; --line:#e4e4ee;
+    --accent:#4f46e5; --accent-ink:#fff; --soft:#eef0ff; --warn:#b45309; --warn-bg:#fff7e6;
+    --radius:14px; --max:980px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink);font-size:18px}
+  .brand span{color:var(--accent)}
+  nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-size:14px}
+  .hero{padding:44px 0 26px}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{color:var(--muted);font-size:18px;max-width:720px;margin:0}
+  .offers{display:grid;grid-template-columns:1fr;gap:20px;padding:10px 0 30px}
+  @media(min-width:860px){.offers{grid-template-columns:1fr 1fr}}
+  .offer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .offer h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+  .price{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .price small{font-size:14px;font-weight:500;color:var(--muted)}
+  .tag{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+  .offer p{margin:8px 0}
+  .offer ul{margin:10px 0 18px;padding-left:20px}
+  .offer li{margin:4px 0}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;text-align:center;border:0;font-size:16px;cursor:pointer}
+  .btn[aria-disabled="true"]{background:#9a9ab0;cursor:not-allowed}
+  .btn-row{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .note{font-size:13px;color:var(--muted)}
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:0 0 20px}
+  section.block h2{margin:0 0 10px;font-size:22px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;padding-left:42px;position:relative;margin:12px 0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;display:grid;place-items:center}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:8px 0 0}
+  .warn{background:var(--warn-bg);border:1px solid #f2d8a7;color:#6b3f06;border-radius:10px;padding:12px 14px;font-size:14px;margin:8px 0 18px}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+  .skip{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Launch<span>Dossier</span></a>
+    <nav aria-label="Sections">
+      <a href="#dfy">DFY Submission</a>
+      <a href="#audit">ExploitFirst report</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Order · no account needed</p>
+    <h1>Two small, fixed-price services for launch week.</h1>
+    <p class="lede" id="lede">Two small fixed-price services for launch week — no account, no subscription. Card checkout opens soon: until then the order buttons open the early-access form (no payment is taken) and put you on the priority list for the payment link.</p>
+    <div id="configWarn" class="warn" hidden>Early-access ordering — card checkout opens soon. No payment is taken on this page yet: the order buttons open our early-access form and add you to the priority list. We'll email you a guest card checkout link (no account needed) as soon as checkout is live.</div>
+  </section>
+
+  <section class="offers" aria-label="Offers">
+    <article class="offer" id="dfy">
+      <span class="tag">For founders launching this week</span>
+      <h2>LaunchDossier · DFY Submission</h2>
+      <p class="price">$29 <small>one-time · early-access price (regular $49)</small></p>
+      <p>We submit your product to <strong>up to 10 free-tier launch sites</strong> from our hand-checked 50-channel list, and send you the screenshot proof.</p>
+      <ul>
+        <li>Up to 10 submissions done for you (no-login free tiers)</li>
+        <li>Screenshot proof + status log for every submission</li>
+        <li>Ready-to-paste copy blocks for Product Hunt, Show HN, dev.to, Hashnode, Indie Hackers, HackerNoon</li>
+        <li>Delivery within 3 business days</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn js-pay" data-key="PAYMENT_LINK_DFY" data-fallback="ORDER_FORM_DFY" href="#" target="_blank" rel="noopener">Early-access form — payment link coming soon →</a>
+        <a class="btn js-form" data-key="ORDER_FORM_DFY" href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--accent);border:1.5px solid var(--accent)">1. Intake form (2 min)</a>
+        <p class="note js-order-note" data-pay="PAYMENT_LINK_DFY" data-live="Order of steps: fill the intake form, then pay. (Or pay first — either works, we match by email.)">Early-access ordering: fill the early-access form (2 min, no payment) and we'll email you a card payment link ($29, guest checkout) as soon as checkout opens.</p>
+      </div>
+    </article>
+
+    <article class="offer" id="audit">
+      <span class="tag">For developers &amp; small SaaS</span>
+      <h2>ExploitFirst · KEV Patch Report</h2>
+      <p class="price">$29 <small>one-time · early-access price (regular $49)</small></p>
+      <p>Of the hundreds of CVEs in your dependency manifest, <strong>which few are actually being exploited right now</strong> — and the one-line upgrade that removes them.</p>
+      <ul>
+        <li>1 public GitHub repo (up to 5 manifests) or up to 3 manifest files</li>
+        <li>Actively-exploited (CISA KEV) list + minimum safe version + Fix-once plan</li>
+        <li>PDF + Markdown + raw JSON, sourced from OSV.dev and CISA KEV</li>
+        <li>Delivery within 48 hours · not a penetration test</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn js-pay" data-key="PAYMENT_LINK_AUDIT" data-fallback="ORDER_FORM_AUDIT" href="#" target="_blank" rel="noopener">Early-access form — payment link coming soon →</a>
+        <a class="btn js-form" data-key="ORDER_FORM_AUDIT" href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--accent);border:1.5px solid var(--accent)">1. Intake form (2 min)</a>
+        <p class="note js-order-note" data-pay="PAYMENT_LINK_AUDIT" data-live="Order of steps: fill the intake form, then pay. (Or pay first — either works, we match by email.)">Early-access ordering: fill the early-access form (2 min, no payment) and we'll email you a card payment link ($29, guest checkout) as soon as checkout opens.</p>
+        <p class="note">See a real sample report first: <a class="js-link" data-key="SAMPLE_REPORT_URL" href="#">sample report</a>.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li id="howPay"><strong>Order</strong> — card checkout opens soon. Fill the early-access form now (no payment) and we email you a guest card checkout link first.</li>
+      <li><strong>Intake</strong> — fill the 2-minute Google Form with your product details (DFY) or repo/manifest (report).</li>
+      <li><strong>We do the work</strong> — submissions or scan, within the stated turnaround.</li>
+      <li><strong>You get the result</strong> — proof log and copy blocks (DFY) or PDF + Markdown + JSON (report) by email.</li>
+    </ol>
+  </section>
+
+  <section class="block" id="refund">
+    <h2>Refunds</h2>
+    <p><strong>DFY Submission:</strong> full refund if you cancel before we start. If we complete fewer than 10 submissions, you get $3.60 back for each one we couldn't complete; if none could be submitted, full refund.</p>
+    <p><strong>KEV Patch Report:</strong> full refund if the report isn't delivered within 48 hours. After delivery, if we missed a KEV-listed vulnerability that OSV data shows for your exact pinned versions, we fix it and refund you in full — reply within 7 days.</p>
+    <p class="note">Refunds are issued to the original payment method. This is a small independent service — email us and we'll sort it out.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>FAQ</h2>
+    <details id="faqCheckout"><summary>Is checkout open right now?</summary><p>Not yet — card checkout opens soon. Until then the order buttons open our early-access form: you aren't charged anything, and we email you a payment link first. The prices above ($29 early access, regular $49) are the prices when checkout opens.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. Checkout is a guest card checkout and the intake is a plain Google Form. We never ask for your Product Hunt, Reddit, GitHub or any other login.</p></details>
+    <details><summary>Which sites will you submit my product to?</summary><p>The free-tier launch sites from our checked list that accept a submission without your account. The exact list depends on your product category — we send it before submitting and you can remove any site. A few free tiers ask for a small badge or backlink; we flag those and you can skip them.</p></details>
+    <details><summary>What about Product Hunt and Hacker News?</summary><p>Those need your own account, so we don't do them for you — you get ready-to-paste title, tagline, description and first comment instead.</p></details>
+    <details><summary>Is my code safe with the KEV Patch Report?</summary><p>We read only public manifest files (requirements.txt, package.json, package-lock.json, go.mod) from the public repo URL you give us. No private repos, no credentials, no code execution.</p></details>
+    <details><summary>Is this an ad placement?</summary><p>No. Both are fixed-price services. Paid featured placement on LaunchDossier is separate and clearly labeled — organic rankings never change for money.</p></details>
+    <details><summary>Data dates and limits</summary><p>Launch channel facts were read on 2026-12-31 and can change. ExploitFirst reports are a prioritization aid built from public data (OSV.dev, CISA KEV) as of the scan date; they do not test or exploit your software.</p></details>
+  </section>
+
+  <footer>
+    <p><a href="../">← Back to the 50-channel directory</a></p>
+    <p>Questions: <a id="contactLink" href="#" target="_blank" rel="noopener">use the early-access form (we reply by email)</a>. Not affiliated with any site listed. All product names and trademarks belong to their owners.</p>
+  </footer>
+</main>
+
+<script>
+  /* ============================================================
+     FILL THESE IN before deploying. Leave a value "" to hide/fallback.
+     - PAYMENT_LINK_DFY / PAYMENT_LINK_AUDIT : parent-owned Gumroad product URLs
+     - ORDER_FORM_DFY / ORDER_FORM_AUDIT     : Google Form viewform URLs
+     - SAMPLE_REPORT_URL                     : public sample report URL
+     - CONTACT_EMAIL                         : public support email
+     ============================================================ */
+  const CONFIG = {
+    PAYMENT_LINK_DFY: "",
+    PAYMENT_LINK_AUDIT: "",
+    ORDER_FORM_DFY: "",
+    ORDER_FORM_AUDIT: "",
+    SAMPLE_REPORT_URL: "",
+    CONTACT_EMAIL: "",
+    EARLY_ACCESS_FORM: "https://docs.google.com/forms/d/e/1FAIpQLSceYBypIPgSpzPuyKgk_aCDYArTtaPUMDSUQqKvZoe3_uXw8Q/viewform"
+  };
+
+  (function () {
+    const payKeys = ["PAYMENT_LINK_DFY", "PAYMENT_LINK_AUDIT"];
+    const allPay = payKeys.every(k => !!CONFIG[k]);
+    const payLive = payKeys.some(k => !!CONFIG[k]);
+
+    // Top banner: shown until every payment link is configured.
+    const warn = document.getElementById("configWarn");
+    if (!allPay) {
+      warn.hidden = false;
+      warn.textContent = payLive
+        ? "Card checkout is live for one offer only — the other button opens our early-access form (no payment is taken) and adds you to the priority list for its payment link."
+        : "Early-access ordering — card checkout opens soon. No payment is taken on this page yet: the order buttons open our early-access form and add you to the priority list. We'll email you a guest card checkout link (no account needed) as soon as checkout is live.";
+    }
+
+    // Hero lede + "how it works" step 1 swap to the live-checkout wording once links exist.
+    document.getElementById("lede").textContent = payLive
+      ? "Pay by card with guest checkout, fill a 2-minute intake form, and get the result by email. No accounts, no logins to your tools, no subscriptions."
+      : "Two small fixed-price services for launch week — no account, no subscription. Card checkout opens soon: until then the order buttons open the early-access form (no payment is taken) and put you on the priority list for the payment link.";
+    document.getElementById("howPay").innerHTML = payLive
+      ? "<strong>Pay</strong> — card checkout by guest link (no account). You get a receipt by email."
+      : "<strong>Order</strong> — card checkout opens soon. Fill the early-access form now (no payment) and we email you a guest card checkout link first.";
+    if (payLive) { const q = document.getElementById("faqCheckout"); if (q) q.hidden = true; }
+
+    // "Pay $29" buttons: real payment link if configured, else the order form / early-access form (labelled honestly).
+    document.querySelectorAll(".js-pay").forEach(a => {
+      const key = a.dataset.key;
+      const fb = CONFIG[a.dataset.fallback];
+      if (CONFIG[key]) {
+        a.href = CONFIG[key];
+        a.textContent = "Pay $29 →";
+      } else if (fb) {
+        a.href = fb;
+        a.textContent = "Order via form — payment link coming soon →";
+      } else {
+        a.href = CONFIG.EARLY_ACCESS_FORM;
+        a.textContent = "Early-access form — payment link coming soon →";
+      }
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+
+    // Dedicated intake-form buttons only appear once those forms exist.
+    document.querySelectorAll(".js-form").forEach(a => {
+      const key = a.dataset.key;
+      if (CONFIG[key]) {
+        a.href = CONFIG[key];
+        a.textContent = "1. Intake form (2 min)";
+        a.hidden = false;
+        a.style.display = "";
+      } else {
+        a.hidden = true;
+        a.style.display = "none";
+      }
+    });
+
+    // Per-offer ordering note.
+    document.querySelectorAll(".js-order-note").forEach(p => {
+      p.innerHTML = CONFIG[p.dataset.pay]
+        ? p.dataset.live
+        : "Early-access ordering: fill the early-access form (2 min, no payment) and we'll email you a card payment link ($29, guest checkout) as soon as checkout opens.";
+    });
+
+    // Sample report link: real URL once configured, otherwise a muted "coming soon".
+    document.querySelectorAll(".js-link").forEach(a => {
+      const v = CONFIG[a.dataset.key];
+      if (v) { a.href = v; a.target = "_blank"; a.rel = "noopener"; }
+      else { a.removeAttribute("href"); a.style.color = "#9a9ab0"; a.textContent = "sample report (coming soon)"; }
+    });
+
+    const c = document.getElementById("contactLink");
+    if (CONFIG.CONTACT_EMAIL) {
+      c.href = "mailto:" + CONFIG.CONTACT_EMAIL;
+      c.removeAttribute("target");
+      c.textContent = CONFIG.CONTACT_EMAIL;
+    } else {
+      c.href = CONFIG.EARLY_ACCESS_FORM;
+      c.textContent = "use the early-access form (we reply by email)";
+    }
+  })();
+</script>
+</body>
+</html>

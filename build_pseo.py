@@ -158,8 +158,10 @@ def load_channels() -> list[dict]:
             val = c.get(key)
             if val is not None and (not isinstance(val, str) or not val.startswith(("http://", "https://"))):
                 fail(f"{where}: '{key}' must be an http(s) URL or null")
-        if c["source_checked_at"] != CHECKED:
-            fail(f"{where}: source_checked_at is {c['source_checked_at']!r}, expected {CHECKED!r} (update CHECKED in build_pseo.py when the dataset is re-checked)")
+        # CHECKED is the dataset baseline; a single entry may carry a later
+        # date when it was re-confirmed after the baseline check.
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["source_checked_at"]) or c["source_checked_at"] < CHECKED:
+            fail(f"{where}: source_checked_at is {c['source_checked_at']!r}, expected an ISO date on or after {CHECKED!r} (update CHECKED in build_pseo.py when the whole dataset is re-checked)")
         if not isinstance(c.get("verified"), bool):
             fail(f"{where}: 'verified' must be true or false")
         if c.get("dr") is not None and not isinstance(c["dr"], (int, float)):

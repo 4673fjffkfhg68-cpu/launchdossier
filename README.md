@@ -61,7 +61,7 @@ Requires Python 3.9+ — standard library only, nothing to install.
 python3 build_pseo.py
 ```
 
-The script validates `data/channels.json` first (required fields, allowed `category`/`pricing` values, non-empty `best_for` tags, http(s) URLs for `url`/`submit_url`, `source_checked_at == 2026-12-31`) and refuses to emit an empty landing page. It then rewrites the 10 hub pages, `sitemap.xml`, `robots.txt`, `llms.txt` and `.nojekyll`, syncs `site/data/channels.json`, and refreshes the "Browse by category & use case" hub section in `site/index.html` between the `PSEO-HUBS` markers.
+The script validates `data/channels.json` first (required fields, allowed `category`/`pricing` values, non-empty `best_for` tags, http(s) URLs for `url`/`submit_url`, `source_checked_at` an ISO date on or after `2026-12-31`) and refuses to emit an empty landing page. It then rewrites the 10 hub pages, `sitemap.xml`, `robots.txt`, `llms.txt` and `.nojekyll`, syncs `site/data/channels.json`, and refreshes the "Browse by category & use case" hub section in `site/index.html` between the `PSEO-HUBS` markers.
 
 Preview locally:
 
@@ -87,7 +87,7 @@ GitHub Pages is configured as: source branch `gh-pages`, folder `/ (root)`, HTTP
 
 ## How the data is verified
 
-- **Every entry is dated.** `source_checked_at` is `2026-12-31` for all 50 entries.
+- **Every entry is dated.** `source_checked_at` is `2026-12-31` for 49 entries; Dang.ai was re-confirmed by its operator (Justin, hello@dang.ai) on `2027-01-01` (`verification_method: operator_email`).
 - **Opened directly = `verified: true` (35 of 50).** Each of these homepages/submit pages was fetched on 2026-12-31 (27 via HTTP fetch, 8 via a headless web fetch that gets past Cloudflare); `verification_note` says what was read.
 - **Subreddits are `verified: false` (15 of 50).** Reddit returns HTTP 403 to automated readers, so those 15 were cross-checked through independent rule trackers (Oct–Dec 2026). Their posting rules are in `tip` — still open the subreddit's rules page right before posting.
 - **Numbers are never guessed.** `dr` exists only where a published source states it, and `dr_source` records that source; anything else is `null`. Prices are quoted from the site's own page, and when a price was not shown `price_note` says so (e.g. "third-party check Oct 2026").
@@ -98,7 +98,7 @@ GitHub Pages is configured as: source branch `gh-pages`, folder `/ (root)`, HTTP
 
 Each channel object has:
 
-`id`, `name`, `url`, `submit_url` (or `null`), `category` (`launchpad` | `directory` | `ai_directory` | `subreddit` | `community` | `newsletter`), `pricing` (`free` | `freemium` | `paid`), `price_note`, `dr` (number or `null`), `dr_source`, `approval_time`, `best_for` (array of tags), `tip`, `source_checked_at`, `verified` (bool), `verification_method` (`http_fetch` | `web_fetch` | `search_only`), `verification_note`.
+`id`, `name`, `url`, `submit_url` (or `null`), `category` (`launchpad` | `directory` | `ai_directory` | `subreddit` | `community` | `newsletter`), `pricing` (`free` | `freemium` | `paid`), `price_note`, `dr` (number or `null`), `dr_source`, `approval_time`, `best_for` (array of tags), `tip`, `source_checked_at`, `verified` (bool), `verification_method` (`http_fetch` | `web_fetch` | `search_only` | `operator_email`), `verification_note`.
 
 ## Notes
 

@@ -1,4 +1,4 @@
-// Generated from data/channels.json (2026-12-31). Embedded so the app works from file:// without a server.
+// Generated from data/channels.json (2027-01-01). Embedded so the app works from file:// without a server.
 window.LAUNCH_CHANNELS = [
   {
     "id": "product-hunt",
@@ -529,21 +529,21 @@ window.LAUNCH_CHANNELS = [
     "id": "dang-ai",
     "name": "Dang.ai",
     "url": "https://dang.ai/",
-    "submit_url": "https://dang.ai/submit",
+    "submit_url": "https://dang.ai/pricing",
     "category": "ai_directory",
     "pricing": "freemium",
-    "price_note": "Free with a crawlable backlink to dang.ai (1 category, up to 4 weeks review, no badge/boost); Basic $49 (no backlink, ~4 days review, Featured badge, 2 categories); Pro $30 setup + $19/mo or $149/yr.",
+    "price_note": "For standard AI tools: Free with a crawlable backlink to dang.ai (1 category, up to 4 weeks review, no badge/boost); Basic $49 (no backlink, ~4 days review, Featured badge, 2 categories); Pro $30 setup + $19/mo or $149/yr. Adult tools: separate paid packages only, no free option.",
     "dr": 83,
     "dr_source": "LaunchDirectories.com directory listing (seen 2026-12-31; Ahrefs DR as published there)",
     "approval_time": "free: up to 4 weeks; Basic: ~4 days",
     "best_for": [
       "AI"
     ],
-    "tip": "The free path needs a link to dang.ai from your site; $49 Basic is the sweet spot if you want the badge and a 4-day review.",
-    "source_checked_at": "2026-12-31",
+    "tip": "The free path needs a link to dang.ai from your site and covers standard AI tools only (adult tools have separate paid packages, no free option); $49 Basic is the sweet spot if you want the badge and a 4-day review.",
+    "source_checked_at": "2027-01-01",
     "verified": true,
-    "verification_method": "http_fetch",
-    "verification_note": "/submit redirects to /pricing; pricing page read 2026-12-31 (HTTP 200)."
+    "verification_method": "operator_email",
+    "verification_note": "/submit redirects to /pricing; pricing page read 2026-12-31 (HTTP 200). Operator Justin (hello@dang.ai) replied 2027-01-01: prices apply to standard AI tools, adult tools have separate paid packages with no free option, and https://dang.ai/pricing can be linked directly."
   },
   {
     "id": "indie-hackers",
